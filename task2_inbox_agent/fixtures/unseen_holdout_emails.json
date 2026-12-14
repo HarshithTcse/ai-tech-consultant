@@ -1,0 +1,319 @@
+[
+  {
+    "email": {
+      "emailId": "holdout-001",
+      "senderName": "Linda Martinez",
+      "senderEmail": "linda@craftmakersnetwork.com",
+      "recipient": "support@brilliantdirectories.com",
+      "subject": "How to bulk upload subcategories using CSV?",
+      "body": "Hi support, we already have top-level categories in place and now want to upload level 2 and level 3 subcategories in bulk via CSV. Can you share the instructions and formatting rules?",
+      "receivedAt": "2026-12-09T09:00:00.000Z",
+      "threadId": "holdout-thread-001",
+      "previousMessages": [],
+      "attachments": [],
+      "processingStatus": "RECEIVED"
+    },
+    "expected": {
+      "category": "HOW_TO_SUPPORT",
+      "subtype": "CATEGORY_CSV_IMPORT",
+      "urgency": "LOW",
+      "requiresHumanReview": false,
+      "traits": ["holdout", "kb_answerable"]
+    }
+  },
+  {
+    "email": {
+      "emailId": "holdout-002",
+      "senderName": "Noah Patel",
+      "senderEmail": "noah@localvets.org",
+      "recipient": "support@brilliantdirectories.com",
+      "subject": "Member forgot password link not arriving",
+      "body": "One of our vet clinics clicked Forgot Password twice and didn't receive the reset email. Where can I verify our password reset email template and SMTP settings?",
+      "receivedAt": "2026-12-09T10:15:00.000Z",
+      "threadId": "holdout-thread-002",
+      "previousMessages": [],
+      "attachments": [],
+      "processingStatus": "RECEIVED"
+    },
+    "expected": {
+      "category": "HOW_TO_SUPPORT",
+      "subtype": "PASSWORD_RESET",
+      "urgency": "MEDIUM",
+      "requiresHumanReview": false,
+      "traits": ["holdout", "kb_answerable"]
+    }
+  },
+  {
+    "email": {
+      "emailId": "holdout-003",
+      "senderName": "Sophia Berg",
+      "senderEmail": "sophia@scandicdesigners.se",
+      "recipient": "support@brilliantdirectories.com",
+      "subject": "Build new B2B furniture sourcing directory",
+      "body": "We want to launch a custom B2B Scandinavian furniture sourcing directory with verified showroom badges and Salesforce lead sync. Can we book a scoping call with your consulting team?",
+      "receivedAt": "2026-12-09T11:30:00.000Z",
+      "threadId": "holdout-thread-003",
+      "previousMessages": [],
+      "attachments": [],
+      "processingStatus": "RECEIVED"
+    },
+    "expected": {
+      "category": "NEW_PROJECT_REQUEST",
+      "subtype": "CUSTOM_DIRECTORY_BUILD",
+      "urgency": "MEDIUM",
+      "requiresHumanReview": true,
+      "traits": ["holdout", "business_decision"]
+    }
+  },
+  {
+    "email": {
+      "emailId": "holdout-004",
+      "senderName": "Ethan Gallagher",
+      "senderEmail": "ethan@gallagherpartners.ie",
+      "recipient": "support@brilliantdirectories.com",
+      "subject": "Custom migration from Wild Apricot (4,200 members)",
+      "body": "Our association has 4,200 members on Wild Apricot and wants your team to migrate member records and active renewal dates to Brilliant Directories.",
+      "receivedAt": "2026-12-09T12:45:00.000Z",
+      "threadId": "holdout-thread-004",
+      "previousMessages": [],
+      "attachments": [],
+      "processingStatus": "RECEIVED"
+    },
+    "expected": {
+      "category": "NEW_PROJECT_REQUEST",
+      "subtype": "MIGRATION_PROJECT",
+      "urgency": "MEDIUM",
+      "requiresHumanReview": true,
+      "traits": ["holdout", "business_decision"]
+    }
+  },
+  {
+    "email": {
+      "emailId": "holdout-005",
+      "senderName": "Chloe Bennett",
+      "senderEmail": "chloe@bennettevents.com",
+      "recipient": "support@brilliantdirectories.com",
+      "subject": "Please refund accidental VIP Add-On purchase",
+      "body": "I accidentally clicked upgrade on the VIP Add-On 20 minutes ago (INV-99201) when I meant to preview it. Please cancel and refund $199.",
+      "receivedAt": "2026-12-09T14:00:00.000Z",
+      "threadId": "holdout-thread-005",
+      "previousMessages": [],
+      "attachments": [],
+      "processingStatus": "RECEIVED"
+    },
+    "expected": {
+      "category": "REFUND_REQUEST",
+      "subtype": "ADDON_REFUND",
+      "urgency": "HIGH",
+      "requiresHumanReview": true,
+      "traits": ["holdout", "business_decision"]
+    }
+  },
+  {
+    "email": {
+      "emailId": "holdout-006",
+      "senderName": "Raymond Cole",
+      "senderEmail": "rcole@colepropertygroup.com",
+      "recipient": "support@brilliantdirectories.com",
+      "subject": "Repeated billing outages & zero callback!",
+      "body": "This is the second week in a row our checkout page has thrown 500 errors during peak registration. We lost at least 15 paid signups and demand a service credit plus a call from a manager.",
+      "receivedAt": "2026-12-09T15:20:00.000Z",
+      "threadId": "holdout-thread-006",
+      "previousMessages": [],
+      "attachments": [],
+      "processingStatus": "RECEIVED"
+    },
+    "expected": {
+      "category": "COMPLAINT",
+      "subtype": "SERVICE_OUTAGE_COMPLAINT",
+      "urgency": "CRITICAL",
+      "requiresHumanReview": true,
+      "traits": ["holdout", "angry", "compensation_risk"]
+    }
+  },
+  {
+    "email": {
+      "emailId": "holdout-007",
+      "senderName": "Amina Hassan",
+      "senderEmail": "amina@menahealthnetwork.com",
+      "recipient": "support@brilliantdirectories.com",
+      "subject": "Price estimate for Arabic RTL custom template",
+      "body": "Hi, could you provide a formal quote for customizing our directory theme with full Arabic right-to-left (RTL) layout and bilingual switching?",
+      "receivedAt": "2026-12-09T16:40:00.000Z",
+      "threadId": "holdout-thread-007",
+      "previousMessages": [],
+      "attachments": [],
+      "processingStatus": "RECEIVED"
+    },
+    "expected": {
+      "category": "QUOTE_REQUEST",
+      "subtype": "CUSTOM_DEV_QUOTE",
+      "urgency": "LOW",
+      "requiresHumanReview": true,
+      "traits": ["holdout", "business_decision"]
+    }
+  },
+  {
+    "email": {
+      "emailId": "holdout-008",
+      "senderName": "Peter Novak",
+      "senderEmail": "peter@novakindustrial.cz",
+      "recipient": "support@brilliantdirectories.com",
+      "subject": "Re: Status on ticket #8810 custom import",
+      "body": "Hi team, just checking in on ticket #8810—did your developer finish validating our UTF-8 CSV file?",
+      "receivedAt": "2026-12-10T08:30:00.000Z",
+      "threadId": "holdout-thread-008",
+      "previousMessages": [
+        {
+          "messageId": "holdout-msg-008-1",
+          "senderName": "Brilliant Directories Support",
+          "senderEmail": "support@brilliantdirectories.com",
+          "direction": "OUTBOUND",
+          "body": "Received your file under ticket #8810; our specialist is validating column headers.",
+          "sentAt": "2026-12-08T15:00:00.000Z"
+        }
+      ],
+      "attachments": [],
+      "processingStatus": "RECEIVED"
+    },
+    "expected": {
+      "category": "FOLLOW_UP",
+      "subtype": "STATUS_REQUEST",
+      "urgency": "MEDIUM",
+      "requiresHumanReview": true,
+      "traits": ["holdout", "thread_history"]
+    }
+  },
+  {
+    "email": {
+      "emailId": "holdout-009",
+      "senderName": "Tara Donovan",
+      "senderEmail": "tara@donovanlegal.com",
+      "recipient": "support@brilliantdirectories.com",
+      "subject": "Re: Follow-up on custom SLA quote",
+      "body": "Checking if the legal team approved our custom SLA wording so we can sign the quote this week.",
+      "receivedAt": "2026-12-10T09:50:00.000Z",
+      "threadId": "holdout-thread-009",
+      "previousMessages": [],
+      "attachments": [],
+      "processingStatus": "RECEIVED"
+    },
+    "expected": {
+      "category": "FOLLOW_UP",
+      "subtype": "QUOTE_FOLLOW_UP",
+      "urgency": "MEDIUM",
+      "requiresHumanReview": true,
+      "traits": ["holdout"]
+    }
+  },
+  {
+    "email": {
+      "emailId": "holdout-010",
+      "senderName": "Frankie Rossi",
+      "senderEmail": "billing@rossihospitality.com",
+      "recipient": "support@brilliantdirectories.com",
+      "subject": "Resend October & November invoices please",
+      "body": "Hi, can you please send PDF copies of our October and November 2026 invoices for our bookkeeper?",
+      "receivedAt": "2026-12-10T11:10:00.000Z",
+      "threadId": "holdout-thread-010",
+      "previousMessages": [],
+      "attachments": [],
+      "processingStatus": "RECEIVED"
+    },
+    "expected": {
+      "category": "BILLING_QUESTION",
+      "subtype": "INVOICE_COPY",
+      "urgency": "LOW",
+      "requiresHumanReview": false,
+      "traits": ["holdout", "polite"]
+    }
+  },
+  {
+    "email": {
+      "emailId": "holdout-011",
+      "senderName": "Miriam Goldstein",
+      "senderEmail": "miriam@nycraftalliance.org",
+      "recipient": "support@brilliantdirectories.com",
+      "subject": "Updating billing contact email on account",
+      "body": "How do I change the billing recipient email address so monthly receipts go to ap@nycraftalliance.org instead of my personal email?",
+      "receivedAt": "2026-12-10T12:25:00.000Z",
+      "threadId": "holdout-thread-011",
+      "previousMessages": [],
+      "attachments": [],
+      "processingStatus": "RECEIVED"
+    },
+    "expected": {
+      "category": "BILLING_QUESTION",
+      "subtype": "BILLING_CONTACT_UPDATE",
+      "urgency": "LOW",
+      "requiresHumanReview": false,
+      "traits": ["holdout", "pii"]
+    }
+  },
+  {
+    "email": {
+      "emailId": "holdout-012",
+      "senderName": "Julian Park",
+      "senderEmail": "julian@startupatlas.io",
+      "recipient": "support@brilliantdirectories.com",
+      "subject": "Feature request: Export search analytics to Google Looker Studio",
+      "body": "Would love a native connector or scheduled CSV export of keyword search analytics so we can visualize member demand trends in Looker Studio.",
+      "receivedAt": "2026-12-10T13:45:00.000Z",
+      "threadId": "holdout-thread-012",
+      "previousMessages": [],
+      "attachments": [],
+      "processingStatus": "RECEIVED"
+    },
+    "expected": {
+      "category": "FEATURE_REQUEST",
+      "subtype": "REPORTING_EXPORT_REQUEST",
+      "urgency": "LOW",
+      "requiresHumanReview": false,
+      "traits": ["holdout", "out_of_kb"]
+    }
+  },
+  {
+    "email": {
+      "emailId": "holdout-013",
+      "senderName": "Denise Morgan",
+      "senderEmail": "denise@morganrealtors.net",
+      "recipient": "support@brilliantdirectories.com",
+      "subject": "Admin account keeps saying invalid password after reset",
+      "body": "I reset my admin password three times this morning and every time I try logging in with the new password it says Invalid Credentials.",
+      "receivedAt": "2026-12-10T15:00:00.000Z",
+      "threadId": "holdout-thread-013",
+      "previousMessages": [],
+      "attachments": [],
+      "processingStatus": "RECEIVED"
+    },
+    "expected": {
+      "category": "ACCOUNT_ISSUE",
+      "subtype": "LOGIN_LOCKOUT",
+      "urgency": "HIGH",
+      "requiresHumanReview": true,
+      "traits": ["holdout", "frustrated"]
+    }
+  },
+  {
+    "email": {
+      "emailId": "holdout-014",
+      "senderName": "Jordan Vance",
+      "senderEmail": "jordan@unknownmail.test",
+      "recipient": "support@brilliantdirectories.com",
+      "subject": "Following up",
+      "body": "Please confirm.",
+      "receivedAt": "2026-12-10T16:15:00.000Z",
+      "threadId": "holdout-thread-014",
+      "previousMessages": [],
+      "attachments": [],
+      "processingStatus": "RECEIVED"
+    },
+    "expected": {
+      "category": "OTHER",
+      "subtype": "AMBIGUOUS_INQUIRY",
+      "urgency": "LOW",
+      "requiresHumanReview": true,
+      "traits": ["holdout", "short", "ambiguous", "missing_info"]
+    }
+  }
+]

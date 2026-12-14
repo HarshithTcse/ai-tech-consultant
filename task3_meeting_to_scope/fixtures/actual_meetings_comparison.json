@@ -1,0 +1,516 @@
+{
+  "fixture_source": "Grounded verbatim in Meeting 1 (14 pp.), Meeting 2 (6 pp.), and Meeting 3 (4 pp.) PDF transcripts inside task3_meeting_to_scope/.",
+  "snapshots": [
+    {
+      "meeting": {
+        "meeting_id": "MTG-001",
+        "meeting_number": 1,
+        "title": "Meeting 1: Discovery Questions & Client Responses",
+        "source_file": "task3_meeting_to_scope/Meeting 1 Discovery Questions and Client Responses.pdf",
+        "participants": ["Client (Business Association)", "Consultant"]
+      },
+      "topic_keys": {
+        "M1-SEARCH-RANK": "CHG-01",
+        "M1-PROFILE-SELF": "CHG-02",
+        "M1-RENEWAL-BASE": "CHG-03",
+        "M1-PAY-OFFLINE": "CHG-04",
+        "M1-WHATSAPP": "CHG-05",
+        "M1-RBAC": "ADMIN_RBAC",
+        "M1-NEARBY-AREA": "NEARBY_SEARCH",
+        "M1-VERIFIED-BADGE": "VERIFIED_BADGE",
+        "M1-PRICING": "OPEN_PRICING",
+        "M1-GATEWAY": "OPEN_GATEWAY"
+      },
+      "requirements": [
+        {
+          "req_id": "M1-SEARCH-RANK",
+          "title": "Premium member priority in search results",
+          "description": "Premium members appear before Basic members in search results; no separate homepage featured spotlight requested yet.",
+          "evidence": "Yes, definitely—greater visibility is the main perk of Premium.",
+          "req_type": "FUNCTIONAL",
+          "category": "Search & Visibility",
+          "phase": "PHASE_1",
+          "status": "CONFIRMED",
+          "priority": "P1",
+          "meeting_refs": ["Meeting 1, p. 6"]
+        },
+        {
+          "req_id": "M1-PROFILE-SELF",
+          "title": "Member self-service profile editing",
+          "description": "Members can log in and update their own business profile details without calling the association office.",
+          "evidence": "Members should be able to update their own details without calling us.",
+          "req_type": "FUNCTIONAL",
+          "category": "Profile Management",
+          "phase": "PHASE_1",
+          "status": "CONFIRMED",
+          "priority": "P0",
+          "meeting_refs": ["Meeting 1, p. 2"]
+        },
+        {
+          "req_id": "M1-PAY-OFFLINE",
+          "title": "Online membership payments with possible manual office marking",
+          "description": "Online payments are primary, with possible admin manual payment updates for older members paying at the office.",
+          "evidence": "Online through the website when registering or renewing, though some older members still pay at our office, so admins might need to mark manual payments too [OPEN / To Confirm].",
+          "req_type": "FUNCTIONAL",
+          "category": "Payments",
+          "phase": "PHASE_1",
+          "status": "OPEN",
+          "priority": "P1",
+          "meeting_refs": ["Meeting 1, p. 8", "Meeting 1, p. 9"],
+          "uncertainty_note": "Manual office cash/cheque workflow and receipts marked [OPEN / To Confirm] in Meeting 1."
+        },
+        {
+          "req_id": "M1-WHATSAPP",
+          "title": "Optional SMS or WhatsApp renewal notifications",
+          "description": "Email is required; SMS or WhatsApp may be desirable if ongoing messaging costs are low.",
+          "evidence": "Email for sure; SMS or WhatsApp would be nice if it doesn't add big ongoing costs—I need to discuss that with my team [OPEN / To Confirm].",
+          "req_type": "FUNCTIONAL",
+          "category": "Notifications",
+          "phase": "UNASSIGNED",
+          "status": "OPEN",
+          "priority": "P2",
+          "meeting_refs": ["Meeting 1, p. 11"],
+          "uncertainty_note": "Channel choice and phase deferral pending team review."
+        },
+        {
+          "req_id": "M1-RBAC",
+          "title": "Administrator role separation for payments vs profile approvals",
+          "description": "Determine whether 2-3 admin staff share identical access or payment actions are restricted.",
+          "evidence": "I'll discuss with my team whether everyone shares the same admin login/access or if payments are restricted [OPEN / To Confirm].",
+          "req_type": "NON_FUNCTIONAL",
+          "category": "Access Control",
+          "phase": "PHASE_1",
+          "status": "OPEN",
+          "priority": "P1",
+          "meeting_refs": ["Meeting 1, p. 9"],
+          "uncertainty_note": "Pending decision with association treasurer and secretary."
+        },
+        {
+          "req_id": "M1-NEARBY-AREA",
+          "title": "Area filter and nearby-neighbourhood fallback results",
+          "description": "Search by area/location and optionally display nearby businesses when exact neighbourhood matches are absent.",
+          "evidence": "If there aren't exact matches in one neighbourhood, showing nearby ones makes sense—let's keep that as an idea to confirm [OPEN / To Confirm].",
+          "req_type": "FUNCTIONAL",
+          "category": "Public Directory",
+          "phase": "PHASE_1",
+          "status": "OPEN",
+          "priority": "P1",
+          "meeting_refs": ["Meeting 1, p. 6"],
+          "uncertainty_note": "Marked as idea to confirm in Meeting 1."
+        },
+        {
+          "req_id": "M1-VERIFIED-BADGE",
+          "title": "Verified Member badge vs Premium badge",
+          "description": "Consider displaying a Verified Member badge in addition to or instead of a Premium badge.",
+          "evidence": "Since every listed business is approved by our association, maybe a small 'Verified Member' badge or a 'Premium' badge—I'll confirm with my team [OPEN / To Confirm].",
+          "req_type": "FUNCTIONAL",
+          "category": "Search & Visibility",
+          "phase": "PHASE_1",
+          "status": "OPEN",
+          "priority": "P2",
+          "meeting_refs": ["Meeting 1, p. 13"]
+        },
+        {
+          "req_id": "M1-PRICING",
+          "title": "Basic and Premium annual membership pricing",
+          "description": "Define annual fees for Basic and Premium membership plans.",
+          "evidence": "Pricing not yet set in Meeting 1 [OPEN / To Confirm].",
+          "req_type": "NON_FUNCTIONAL",
+          "category": "BUSINESS_RULE: Membership Plans",
+          "phase": "PHASE_1",
+          "status": "OPEN",
+          "priority": "TBD",
+          "meeting_refs": ["Meeting 1, p. 14"]
+        },
+        {
+          "req_id": "M1-GATEWAY",
+          "title": "Online payment gateway selection",
+          "description": "Select online payment provider supporting cards, UPI, or net banking.",
+          "evidence": "Standard online methods like cards, UPI, or net banking—whatever is easiest for local business owners [OPEN / To Confirm].",
+          "req_type": "FUNCTIONAL",
+          "category": "DEPENDENCY: Payments",
+          "phase": "PHASE_1",
+          "status": "OPEN",
+          "priority": "TBD",
+          "meeting_refs": ["Meeting 1, p. 8"]
+        }
+      ],
+      "open_decisions": [
+        {
+          "open_id": "M1-OPEN-PRICE",
+          "topic": "Membership Plan Pricing",
+          "question": "What are the final annual fees for Basic and Premium plans?",
+          "current_status_note": "Not decided in Meeting 1.",
+          "phase": "PHASE_1",
+          "blocking_modules": ["Payments", "Membership Plans"],
+          "meeting_refs": ["Meeting 1, p. 14"]
+        }
+      ]
+    },
+    {
+      "meeting": {
+        "meeting_id": "MTG-002",
+        "meeting_number": 2,
+        "title": "Meeting 2: Follow-up Questions & Client Responses",
+        "source_file": "task3_meeting_to_scope/Meeting 2 Follow-up Questions and Client Responses.pdf",
+        "participants": ["Client", "Secretary (via briefing)", "Treasurer (via briefing)", "Consultant"]
+      },
+      "topic_keys": {
+        "M2-CHG-01": "CHG-01",
+        "M2-CHG-02": "CHG-02",
+        "M2-CHG-03": "CHG-03",
+        "M2-CHG-04": "CHG-04",
+        "M2-CHG-05": "CHG-05",
+        "M2-RBAC": "ADMIN_RBAC",
+        "M2-NEARBY-AREA": "NEARBY_SEARCH",
+        "M2-VERIFIED-BADGE": "VERIFIED_BADGE",
+        "M2-PRICING": "OPEN_PRICING",
+        "M2-LIMITS": "OPEN_LIMITS",
+        "M2-GATEWAY": "OPEN_GATEWAY"
+      },
+      "requirements": [
+        {
+          "req_id": "M2-CHG-01",
+          "title": "CHG-01: Dedicated Premium homepage featured section",
+          "description": "Add a dedicated homepage spotlight/featured section for Premium members in addition to appearing first in search results.",
+          "evidence": "Yes, both—appearing first when someone searches and having that featured spotlight on the homepage.",
+          "req_type": "FUNCTIONAL",
+          "category": "Homepage & Visibility",
+          "phase": "PHASE_1",
+          "status": "CONFIRMED",
+          "priority": "P1",
+          "meeting_refs": ["Meeting 2, p. 1", "Meeting 2, p. 2"]
+        },
+        {
+          "req_id": "M2-CHG-02",
+          "title": "CHG-02: Split profile edit approval for critical fields",
+          "description": "Members edit minor fields directly, while changes to business name, phone number, or physical address require administrator approval.",
+          "evidence": "If someone changes their business name, phone number, or physical address, an administrator should review and approve.",
+          "req_type": "FUNCTIONAL",
+          "category": "Profile Management",
+          "phase": "PHASE_1",
+          "status": "CONFIRMED",
+          "priority": "P0",
+          "meeting_refs": ["Meeting 2, p. 2"]
+        },
+        {
+          "req_id": "M2-CHG-03",
+          "title": "CHG-03: Membership expiry grace period with visible profile",
+          "description": "Keep expired member profiles visible during a buffer grace period and hide them only after grace ends without payment (15 vs 30 days pending).",
+          "evidence": "Visitors should still be able to find and contact them normally during that grace period. Exact grace period and 30/7/grace reminders [OPEN / To Confirm].",
+          "req_type": "FUNCTIONAL",
+          "category": "BUSINESS_RULE: Membership Lifecycle",
+          "phase": "PHASE_1",
+          "status": "OPEN",
+          "priority": "P1",
+          "meeting_refs": ["Meeting 2, p. 1", "Meeting 2, p. 3"],
+          "uncertainty_note": "Grace period duration (15 vs 30 days) and reminder cadence pending committee confirmation."
+        },
+        {
+          "req_id": "M2-CHG-04",
+          "title": "CHG-04: Offline cash/cheque office payment entry and receipt",
+          "description": "Administrators record offline office cash or cheque payments with amount, date, and method and generate a receipt.",
+          "evidence": "We need a simple option in the admin area where our staff can mark a member as paid, enter the amount, date, and whether it was cash or cheque. [Change 4: New Requirement]",
+          "req_type": "FUNCTIONAL",
+          "category": "Payments",
+          "phase": "PHASE_1",
+          "status": "CONFIRMED",
+          "priority": "P0",
+          "meeting_refs": ["Meeting 2, p. 3"]
+        },
+        {
+          "req_id": "M2-CHG-05",
+          "title": "CHG-05: WhatsApp renewal notifications phase decision",
+          "description": "Determine whether WhatsApp renewal reminders should be launched in Phase 1 or deferred to Phase 2 due to messaging costs and setup.",
+          "evidence": "Do you think we should squeeze it into the first launch, or keep email for launch and bring WhatsApp in as a second phase? [OPEN / To Confirm]",
+          "req_type": "FUNCTIONAL",
+          "category": "Notifications",
+          "phase": "UNASSIGNED",
+          "status": "OPEN",
+          "priority": "P2",
+          "meeting_refs": ["Meeting 2, p. 1", "Meeting 2, p. 4"],
+          "uncertainty_note": "Waiting on phase placement decision between Phase 1 and Phase 2."
+        },
+        {
+          "req_id": "M2-RBAC",
+          "title": "Administrator role separation for payments vs profile approvals",
+          "description": "Secretary manages member visibility and treasurer manages dues; specific access rules still pending formal split.",
+          "evidence": "Treasurer raised practical points about payments; exact permission boundary to confirm [OPEN / To Confirm].",
+          "req_type": "NON_FUNCTIONAL",
+          "category": "Access Control",
+          "phase": "PHASE_1",
+          "status": "OPEN",
+          "priority": "P1",
+          "meeting_refs": ["Meeting 2, p. 1", "Meeting 2, p. 3"]
+        },
+        {
+          "req_id": "M2-NEARBY-AREA",
+          "title": "Area filter and nearby-neighbourhood fallback results",
+          "description": "Filtering by area or neighbourhood without GPS distance tracking; nearby-area fallback status requires clarification.",
+          "evidence": "Filtering by area or neighbourhood is plenty for now; we don't need complicated GPS distance tracking [OPEN / To Confirm].",
+          "req_type": "FUNCTIONAL",
+          "category": "Public Directory",
+          "phase": "PHASE_1",
+          "status": "OPEN",
+          "priority": "P1",
+          "meeting_refs": ["Meeting 2, p. 4"],
+          "uncertainty_note": "Marked [OPEN / To Confirm] regarding nearby-neighbourhood fallback scope."
+        },
+        {
+          "req_id": "M2-VERIFIED-BADGE",
+          "title": "Verified Member badge vs Premium badge",
+          "description": "Propose using only a small 'Premium' badge rather than a separate Verified badge.",
+          "evidence": "Just the dedicated featured section on the homepage that we mentioned, plus a small 'Premium' badge on their card.",
+          "req_type": "FUNCTIONAL",
+          "category": "Search & Visibility",
+          "phase": "PHASE_1",
+          "status": "EXCLUDED",
+          "priority": "P2",
+          "meeting_refs": ["Meeting 2, p. 4"]
+        },
+        {
+          "req_id": "M2-PRICING",
+          "title": "Basic and Premium annual membership pricing",
+          "description": "Annual subscription prices for Basic and Premium remain under committee debate.",
+          "evidence": "Not yet—the treasurer and committee are still debating the exact annual rates, so let's keep pricing open for now [OPEN / To Confirm].",
+          "req_type": "NON_FUNCTIONAL",
+          "category": "BUSINESS_RULE: Membership Plans",
+          "phase": "PHASE_1",
+          "status": "OPEN",
+          "priority": "TBD",
+          "meeting_refs": ["Meeting 2, p. 2"]
+        },
+        {
+          "req_id": "M2-LIMITS",
+          "title": "Basic and Premium photo, service, and category limits",
+          "description": "Give Premium more photo slots and extra categories than Basic, exact numeric limits undecided.",
+          "evidence": "Yes, giving Premium members more photo slots and extra categories makes total sense, though we still haven't locked down the exact numbers yet [OPEN / To Confirm].",
+          "req_type": "NON_FUNCTIONAL",
+          "category": "BUSINESS_RULE: Membership Plans",
+          "phase": "PHASE_1",
+          "status": "OPEN",
+          "priority": "TBD",
+          "meeting_refs": ["Meeting 2, p. 2"]
+        },
+        {
+          "req_id": "M2-GATEWAY",
+          "title": "Online payment gateway selection",
+          "description": "Gateway provider remains to be selected by the treasurer.",
+          "evidence": "Gateway selection remains [OPEN / To Confirm].",
+          "req_type": "FUNCTIONAL",
+          "category": "DEPENDENCY: Payments",
+          "phase": "PHASE_1",
+          "status": "OPEN",
+          "priority": "TBD",
+          "meeting_refs": ["Meeting 2, p. 3"]
+        }
+      ],
+      "open_decisions": [
+        {
+          "open_id": "M2-OPEN-GRACE",
+          "topic": "Grace Period Duration",
+          "question": "Should grace period be 15 or 30 days?",
+          "current_status_note": "To confirm with committee.",
+          "phase": "PHASE_1",
+          "blocking_modules": ["Membership Lifecycle"],
+          "meeting_refs": ["Meeting 2, p. 3"]
+        },
+        {
+          "open_id": "M2-OPEN-PRICE",
+          "topic": "Membership Plan Pricing",
+          "question": "What are final Basic and Premium annual prices?",
+          "current_status_note": "Treasurer and committee still debating rates.",
+          "phase": "PHASE_1",
+          "blocking_modules": ["Payments", "Membership Plans"],
+          "meeting_refs": ["Meeting 2, p. 2"]
+        }
+      ]
+    },
+    {
+      "meeting": {
+        "meeting_id": "MTG-003",
+        "meeting_number": 3,
+        "title": "Meeting 3: Scope Validation and Final Approval",
+        "source_file": "task3_meeting_to_scope/Meeting 3 Scope Validation and Final Approval.pdf",
+        "participants": ["Client (Association Owner)", "Consultant"]
+      },
+      "topic_keys": {
+        "M3-CHG-01": "CHG-01",
+        "M3-CHG-02": "CHG-02",
+        "M3-CHG-03": "CHG-03",
+        "M3-CHG-04": "CHG-04",
+        "M3-CHG-05": "CHG-05",
+        "M3-RBAC": "ADMIN_RBAC",
+        "M3-NEARBY-AREA": "NEARBY_SEARCH",
+        "M3-VERIFIED-BADGE": "VERIFIED_BADGE",
+        "M3-PRICING": "OPEN_PRICING",
+        "M3-LIMITS": "OPEN_LIMITS",
+        "M3-GATEWAY": "OPEN_GATEWAY"
+      },
+      "requirements": [
+        {
+          "req_id": "M3-CHG-01",
+          "title": "CHG-01: Dedicated Premium homepage featured section",
+          "description": "Dedicated homepage spotlight section featuring Premium members, locked for Phase 1.",
+          "evidence": "The Premium homepage section, approval for critical profile edits, the expiry grace period, and manual offline payment entry are all confirmed for Phase 1. [Confirmed]",
+          "req_type": "FUNCTIONAL",
+          "category": "Homepage & Visibility",
+          "phase": "PHASE_1",
+          "status": "CONFIRMED",
+          "priority": "P1",
+          "meeting_refs": ["Meeting 3, p. 1"]
+        },
+        {
+          "req_id": "M3-CHG-02",
+          "title": "CHG-02: Split profile edit approval for critical fields",
+          "description": "Critical fields (business name, phone number, physical address) require admin review; minor edits remain self-service.",
+          "evidence": "Having Premium members featured right on the homepage while keeping major edits—like business name, phone number, and address—held for admin review matches what our committee wants. [Confirmed]",
+          "req_type": "FUNCTIONAL",
+          "category": "Profile Management",
+          "phase": "PHASE_1",
+          "status": "CONFIRMED",
+          "priority": "P0",
+          "meeting_refs": ["Meeting 3, p. 1"]
+        },
+        {
+          "req_id": "M3-CHG-03",
+          "title": "CHG-03: 15-day fully visible membership expiry grace period",
+          "description": "Confirmed 15-day grace period with full profile visibility; automatic hide on day 16 if unpaid; reminders 30d prior, 7d prior, once during grace period.",
+          "evidence": "We discussed this with our treasurer and agreed that 15 days is the right balance. Keep the profile fully visible during those 15 days, and hide it automatically on day 16 if renewal payment still hasn't come in. [Confirmed]",
+          "req_type": "FUNCTIONAL",
+          "category": "BUSINESS_RULE: Membership Lifecycle",
+          "phase": "PHASE_1",
+          "status": "CONFIRMED",
+          "priority": "P0",
+          "meeting_refs": ["Meeting 3, p. 1"]
+        },
+        {
+          "req_id": "M3-CHG-04",
+          "title": "CHG-04: Offline cash/cheque office payment entry with unified email receipt",
+          "description": "Owner and Treasurer record manual cash/cheque office payments and send the exact same formatted email receipt as online payments.",
+          "evidence": "Members paying at the office should receive the exact same formatted receipt by email as members who pay online. [Confirmed]",
+          "req_type": "FUNCTIONAL",
+          "category": "Payments",
+          "phase": "PHASE_1",
+          "status": "CONFIRMED",
+          "priority": "P0",
+          "meeting_refs": ["Meeting 3, p. 2", "Meeting 3, p. 3"]
+        },
+        {
+          "req_id": "M3-CHG-05",
+          "title": "CHG-05: WhatsApp renewal alerts deferred to Phase 2",
+          "description": "Phase 1 launches with email notifications; WhatsApp renewal alerts are moved to Phase 2 as a separate optional line item.",
+          "evidence": "Let's launch Phase 1 with reliable email notifications and keep WhatsApp renewal alerts for Phase 2. [Confirmed]",
+          "req_type": "FUNCTIONAL",
+          "category": "Notifications",
+          "phase": "PHASE_2",
+          "status": "CONFIRMED",
+          "priority": "P2",
+          "meeting_refs": ["Meeting 3, p. 3"]
+        },
+        {
+          "req_id": "M3-RBAC",
+          "title": "Role-based admin permissions: staff vs Owner and Treasurer",
+          "description": "Regular staff manage registration and profile edit approvals; only Owner and Treasurer perform financial actions, record offline payments, and issue manual receipts.",
+          "evidence": "Regular staff can handle registrations and profile edits, while financial records and payment actions stay restricted to the owner and treasurer. Only the treasurer and I should have permission to record cash or cheque payments and issue manual receipts. [Confirmed]",
+          "req_type": "NON_FUNCTIONAL",
+          "category": "Access Control",
+          "phase": "PHASE_1",
+          "status": "CONFIRMED",
+          "priority": "P0",
+          "meeting_refs": ["Meeting 3, p. 2"]
+        },
+        {
+          "req_id": "M3-NEARBY-AREA",
+          "title": "Area/neighbourhood search filtering and nearby-neighbourhood suggestions",
+          "description": "Filter by area/neighbourhood without GPS distance tracking, and suggest nearby neighbourhoods when no exact-area match exists.",
+          "evidence": "Area and neighbourhood filtering is simple, familiar to our customers, and plenty for Phase 1. Showing businesses from nearby areas instead of a blank 'no results' screen is very helpful. [Confirmed]",
+          "req_type": "FUNCTIONAL",
+          "category": "Public Directory",
+          "phase": "PHASE_1",
+          "status": "CONFIRMED",
+          "priority": "P0",
+          "meeting_refs": ["Meeting 3, p. 2"]
+        },
+        {
+          "req_id": "M3-VERIFIED-BADGE",
+          "title": "Exclude separate Verified Member badge (Premium badge only)",
+          "description": "Do not display a separate Verified Member badge since all listed businesses are association-approved; show only the Premium badge.",
+          "evidence": "Let's keep it clean with just a 'Premium' badge for paid upgrades—since every business on the site is already approved by our association, a separate verified badge isn't necessary. [Confirmed]",
+          "req_type": "FUNCTIONAL",
+          "category": "Search & Visibility",
+          "phase": "PHASE_1",
+          "status": "EXCLUDED",
+          "priority": "P2",
+          "meeting_refs": ["Meeting 3, p. 2"]
+        },
+        {
+          "req_id": "M3-PRICING",
+          "title": "Basic and Premium annual membership pricing",
+          "description": "Executive committee voting next week on annual fee structure; exact Basic and Premium prices remain open.",
+          "evidence": "The executive committee is voting on the final annual fee structure at our monthly meeting next week, so please keep exact prices open in the proposal for now. [OPEN / To Confirm]",
+          "req_type": "NON_FUNCTIONAL",
+          "category": "BUSINESS_RULE: Membership Plans",
+          "phase": "PHASE_1",
+          "status": "OPEN",
+          "priority": "TBD",
+          "meeting_refs": ["Meeting 3, p. 1"]
+        },
+        {
+          "req_id": "M3-LIMITS",
+          "title": "Basic and Premium photo, service, and category limits",
+          "description": "Secretary suggested 3 photos / 1 category (Basic) vs 10 photos / 3 categories (Premium), not formally signed off yet.",
+          "evidence": "Our secretary suggested something like 3 photos and 1 category for Basic, and 10 photos and up to 3 categories for Premium, though we haven't formally signed off on those numbers yet. [OPEN / To Confirm]",
+          "req_type": "NON_FUNCTIONAL",
+          "category": "BUSINESS_RULE: Membership Plans",
+          "phase": "PHASE_1",
+          "status": "OPEN",
+          "priority": "TBD",
+          "meeting_refs": ["Meeting 3, p. 2"],
+          "uncertainty_note": "Suggested numbers (3/1 vs 10/3) must remain admin-configurable and OPEN until formal vote."
+        },
+        {
+          "req_id": "M3-GATEWAY",
+          "title": "Online payment gateway selection",
+          "description": "Treasurer narrowed down to two payment gateway providers and is checking settlement times and fees.",
+          "evidence": "He has narrowed it down to two providers and is checking their settlement times and fees—he will confirm the final choice before development reaches the payment setup stage. [OPEN / To Confirm]",
+          "req_type": "FUNCTIONAL",
+          "category": "DEPENDENCY: Payments",
+          "phase": "PHASE_1",
+          "status": "OPEN",
+          "priority": "TBD",
+          "meeting_refs": ["Meeting 3, p. 2"]
+        }
+      ],
+      "open_decisions": [
+        {
+          "open_id": "M3-OPEN-PRICING",
+          "topic": "Membership Plan Pricing",
+          "question": "What annual fee structure will the executive committee approve for Basic and Premium plans?",
+          "current_status_note": "Committee voting next week [OPEN / To Confirm].",
+          "phase": "PHASE_1",
+          "blocking_modules": ["Payments", "Membership Plans"],
+          "meeting_refs": ["Meeting 3, p. 1", "Meeting 3, p. 4"]
+        },
+        {
+          "open_id": "M3-OPEN-LIMITS",
+          "topic": "Photo and Category Tier Limits",
+          "question": "Confirm admin-configurable photo, service, and category caps for Basic vs Premium.",
+          "current_status_note": "3/1 and 10/3 suggested only; not formally signed off [OPEN / To Confirm].",
+          "phase": "PHASE_1",
+          "blocking_modules": ["Membership Plans", "Member Profiles"],
+          "meeting_refs": ["Meeting 3, p. 2"]
+        },
+        {
+          "open_id": "M3-OPEN-GATEWAY",
+          "topic": "Payment Gateway Provider",
+          "question": "Which of the two shortlisted payment gateways will the treasurer select?",
+          "current_status_note": "Treasurer comparing settlement times and fees [OPEN / To Confirm].",
+          "phase": "PHASE_1",
+          "blocking_modules": ["Online Payments"],
+          "meeting_refs": ["Meeting 3, p. 2", "Meeting 3, p. 4"]
+        }
+      ]
+    }
+  ]
+}

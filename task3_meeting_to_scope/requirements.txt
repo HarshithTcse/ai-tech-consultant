@@ -1,0 +1,2 @@
+# Task 3-specific dependencies (layered on top of the root .venv environment)
+pypdf>=5.0,<7

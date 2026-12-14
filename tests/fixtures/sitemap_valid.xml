@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://support.brilliantdirectories.com/support/home</loc>
+    <lastmod>2026-12-06T08:01:04+00:00</lastmod>
+    <changefreq>always</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://support.brilliantdirectories.com/support/solutions</loc>
+    <lastmod>2026-12-06T08:01:04+00:00</lastmod>
+    <changefreq>always</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://support.brilliantdirectories.com/support/solutions/12000001358</loc>
+    <lastmod>2026-12-06T08:01:04+00:00</lastmod>
+    <changefreq>always</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://support.brilliantdirectories.com/support/solutions/categories/12000001516</loc>
+    <lastmod>2026-12-05T14:30:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://support.brilliantdirectories.com/support/solutions/folders/5000264973</loc>
+    <lastmod>2026-12-06T10:01:04+02:00</lastmod>
+    <changefreq>always</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://support.brilliantdirectories.com/support/solutions/articles/5000558357-can-i-send-a-mass-email-campaign-using-brilliant-directories-</loc>
+    <lastmod>2026-12-06T08:01:04+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://support.brilliantdirectories.com/support/solutions/articles/12000099123-getting-started-with-member-categories</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://support.brilliantdirectories.com/support/discussions/topics/12345</loc>
+    <lastmod>2026-12-01T00:00:00Z</lastmod>
+  </url>
+</urlset>

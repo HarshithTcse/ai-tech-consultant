@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 2 — Inbox Agent Dashboard</title>
+    <link rel="stylesheet" href="/ui/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title">Inbox Agent Console</div>
+        <div class="brand-meta">
+          <a href="/" class="pill" style="text-decoration:none;background:rgba(59,130,246,0.22);color:#ffffff;border:1px solid #60a5fa;">&larr; Command Center</a>
+          <span class="pill pill-neutral">Mock Inbox (No Real Sends)</span>
+          <span id="kb-status-pill" class="pill pill-warn">Task 1 KB: Checking...</span>
+          <span id="claude-status-pill" class="pill pill-warn">Claude API: Checking...</span>
+          <span id="model-pill" class="pill pill-neutral">Model: claude-sonnet-4-6</span>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <div id="kill-switch-banner" class="kill-banner kill-active">
+          <span id="kill-switch-label">KILL SWITCH ACTIVE</span>
+          <button id="toggle-kill-switch-btn" class="btn btn-danger btn-sm">
+            Deactivate Kill Switch
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="inbox">Inbox &amp; Review</button>
+      <button class="tab-btn" data-tab="learning">Learning Dashboard</button>
+      <button class="tab-btn" data-tab="automation">Automation &amp; Audit</button>
+    </nav>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+    <div id="credential-banner" class="credential-banner hidden" role="alert"></div>
+
+    <main class="container">
+      <!-- TAB 1: INBOX & REVIEW -->
+      <section id="tab-inbox" class="tab-panel active">
+        <div class="inbox-layout">
+          <aside class="inbox-sidebar card">
+            <div class="sidebar-header">
+              <h2>Customer Inbox</h2>
+              <button id="seed-fixtures-btn" class="btn btn-primary btn-sm">
+                Load Sample Emails
+              </button>
+            </div>
+            <div class="filters">
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Search sender, subject, body..."
+              />
+              <select id="category-filter">
+                <option value="">All Categories</option>
+                <option value="HOW_TO_SUPPORT">HOW_TO_SUPPORT</option>
+                <option value="NEW_PROJECT_REQUEST">NEW_PROJECT_REQUEST</option>
+                <option value="REFUND_REQUEST">REFUND_REQUEST</option>
+                <option value="COMPLAINT">COMPLAINT</option>
+                <option value="QUOTE_REQUEST">QUOTE_REQUEST</option>
+                <option value="FOLLOW_UP">FOLLOW_UP</option>
+                <option value="BILLING_QUESTION">BILLING_QUESTION</option>
+                <option value="FEATURE_REQUEST">FEATURE_REQUEST</option>
+                <option value="ACCOUNT_ISSUE">ACCOUNT_ISSUE</option>
+                <option value="OTHER">OTHER</option>
+              </select>
+              <select id="status-filter">
+                <option value="">All Statuses</option>
+                <option value="RECEIVED">RECEIVED</option>
+                <option value="CLASSIFIED">CLASSIFIED</option>
+                <option value="AWAITING_REVIEW">AWAITING_REVIEW</option>
+                <option value="ESCALATED">ESCALATED</option>
+                <option value="APPROVED_SENT">APPROVED_SENT</option>
+                <option value="EDITED_SENT">EDITED_SENT</option>
+                <option value="CUSTOM_SENT">CUSTOM_SENT</option>
+                <option value="AUTO_SENT">AUTO_SENT</option>
+              </select>
+            </div>
+            <div id="email-count" class="muted small-meta">0 emails</div>
+            <div id="email-list" class="email-list"></div>
+          </aside>
+
+          <section id="detail-pane" class="detail-pane">
+            <div class="empty-state card">
+              <h3>Select an email to inspect</h3>
+              <p class="muted">
+                Choose a customer email on the left or click "Load Sample Emails" to populate the mock inbox.
+              </p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- TAB 2: LEARNING DASHBOARD -->
+      <section id="tab-learning" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2>Human-in-the-Loop Learning Dashboard</h2>
+            <p class="muted">
+              Transparent in-context retrieval from human approvals, edits, and custom replies (no weight fine-tuning).
+            </p>
+          </div>
+          <button id="refresh-learning-btn" class="btn btn-secondary btn-sm">Refresh</button>
+        </div>
+        <div id="learning-kpis" class="kpi-grid"></div>
+        <div class="two-col">
+          <div class="card">
+            <h3>Subtype Approval Streaks</h3>
+            <div id="learning-streaks-table"></div>
+          </div>
+          <div class="card">
+            <h3>Recent Sanitized Learning Events</h3>
+            <div id="learning-events-table"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: AUTOMATION & AUDIT -->
+      <section id="tab-automation" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2>Automatic Sending Controls &amp; Audit Trail</h2>
+            <p class="muted">
+              Automatic sending requires 20 clean consecutive unchanged approvals per exact subtype, zero safety violations, explicit human confirmation, and an inactive global kill switch.
+            </p>
+          </div>
+          <button id="refresh-automation-btn" class="btn btn-secondary btn-sm">Refresh</button>
+        </div>
+
+        <div class="card global-controls-card">
+          <h3>Global Automation Safeguards</h3>
+          <div id="global-automation-summary" class="global-summary"></div>
+        </div>
+
+        <div class="card">
+          <h3>Per-Subtype Eligibility &amp; Controls</h3>
+          <div id="automation-subtypes-table"></div>
+        </div>
+
+        <div class="card">
+          <h3>Recent Audit Logs</h3>
+          <div id="audit-logs-table"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h3 id="modal-title">Confirm Action</h3>
+        <p id="modal-message"></p>
+        <div class="modal-actions">
+          <button id="modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+          <button id="modal-confirm-btn" class="btn btn-danger">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/ui/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Tech Consultant — Command Center</title>
+    <link rel="stylesheet" href="/ui/portal.css" />
+  </head>
+  <body>
+    <header class="portal-header">
+      <div class="brand-lockup">
+        <div class="brand-badge" aria-hidden="true">AI</div>
+        <div>
+          <h1 class="portal-title">AI Tech Consultant</h1>
+          <p class="portal-subtitle">
+            Intelligent Knowledge, Customer Support and Project Scoping
+          </p>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span class="pill pill-neutral">Command Center</span>
+        <button id="refresh-status-btn" class="btn btn-secondary btn-sm">
+          Refresh Status
+        </button>
+      </div>
+    </header>
+
+    <main class="portal-container">
+      <section class="status-bar" aria-label="Overall system status">
+        <div>
+          <strong>System Health &amp; Safety</strong>
+          <div id="overall-summary" style="color: var(--muted); font-size: 0.86rem;">
+            Checking connected services...
+          </div>
+        </div>
+        <div id="overall-pills" class="status-pills">
+          <span class="pill pill-neutral">Loading status...</span>
+        </div>
+      </section>
+
+      <section class="cards-grid" aria-label="Core modules">
+        <!-- CARD 1: KNOWLEDGE BRAIN -->
+        <article class="task-card" id="card-kb">
+          <div>
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Knowledge Brain</h2>
+              </div>
+              <span id="kb-card-pill" class="pill pill-neutral">Checking...</span>
+            </div>
+            <p class="card-desc">
+              Centralized AI knowledge system that learns from a public help center and provides grounded answers with citations.
+            </p>
+          </div>
+          <div class="metrics-list">
+            <div class="metric-row">
+              <span class="metric-label">Service Status</span>
+              <span id="kb-service" class="metric-val">—</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Database Status</span>
+              <span id="kb-db" class="metric-val">—</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Knowledge State</span>
+              <span id="kb-inventory" class="metric-val">—</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Indexed Articles / Chunks</span>
+              <span id="kb-counts" class="metric-val">—</span>
+            </div>
+          </div>
+          <a href="/knowledge-brain" class="btn btn-primary" id="open-kb-btn">
+            Open Knowledge Brain
+          </a>
+        </article>
+
+        <!-- CARD 2: INBOX AGENT -->
+        <article class="task-card" id="card-inbox">
+          <div>
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Inbox Agent</h2>
+              </div>
+              <span id="inbox-card-pill" class="pill pill-neutral">Checking...</span>
+            </div>
+            <p class="card-desc">
+              AI-powered customer email classification, knowledge-grounded drafting and human-in-the-loop learning.
+            </p>
+          </div>
+          <div class="metrics-list">
+            <div class="metric-row">
+              <span class="metric-label">Inbox Adapter</span>
+              <span id="inbox-mode" class="metric-val">—</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Task 1 Connectivity</span>
+              <span id="inbox-kb-conn" class="metric-val">—</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Claude Configuration</span>
+              <span id="inbox-claude" class="metric-val">—</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Emails / Auto-Send Safety</span>
+              <span id="inbox-counts" class="metric-val">—</span>
+            </div>
+          </div>
+          <a href="/inbox" class="btn btn-primary" id="open-inbox-btn">
+            Open Inbox Agent
+          </a>
+        </article>
+
+        <!-- CARD 3: MEETING-TO-SCOPE -->
+        <article class="task-card" id="card-m2s">
+          <div>
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Meeting-to-Scope</h2>
+              </div>
+              <span id="m2s-card-pill" class="pill pill-neutral">Checking...</span>
+            </div>
+            <p class="card-desc">
+              Convert client meeting transcripts into requirements, developer tasks, estimates, scope documents and proposals.
+            </p>
+          </div>
+          <div class="metrics-list">
+            <div class="metric-row">
+              <span class="metric-label">Task 3 Availability</span>
+              <span id="m2s-status" class="metric-val">—</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Transcript PDFs Found</span>
+              <span id="m2s-pdfs" class="metric-val">—</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Generated Deliverables</span>
+              <span id="m2s-docs" class="metric-val">—</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Approval Workflow</span>
+              <span id="m2s-workflow" class="metric-val">—</span>
+            </div>
+          </div>
+          <a href="/meeting-to-scope" class="btn btn-primary" id="open-m2s-btn">
+            Open Meeting-to-Scope
+          </a>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      function setPill(el, text, kind) {
+        el.textContent = text;
+        el.className = "pill pill-" + kind;
+      }
+
+      async function loadPortalStatus() {
+        const btn = document.getElementById("refresh-status-btn");
+        btn.disabled = true;
+        btn.textContent = "Refreshing...";
+        try {
+          const res = await fetch("/api/portal/status");
+          const data = await res.json();
+          const kb = data.knowledgeBrain;
+          const inbox = data.inboxAgent;
+          const m2s = data.meetingToScope;
+
+          // Overall bar
+          const overallPills = document.getElementById("overall-pills");
+          overallPills.innerHTML = "";
+          const addOverall = (label, kind) => {
+            const sp = document.createElement("span");
+            setPill(sp, label, kind);
+            overallPills.appendChild(sp);
+          };
+          addOverall("Task 1 KB: " + kb.serviceStatus, kb.healthy ? "ok" : kb.reachable ? "warn" : "err");
+          addOverall("Task 2 Inbox: " + inbox.serviceStatus, "ok");
+          addOverall("Task 3 CLI: " + m2s.serviceStatus, m2s.available ? "ok" : "err");
+          addOverall(
+            inbox.globalKillSwitch ? "Kill Switch: ACTIVE" : "Kill Switch: OFF",
+            inbox.globalKillSwitch ? "warn" : "ok"
+          );
+
+          document.getElementById("overall-summary").textContent =
+            kb.inventoryStatus +
+            " · " +
+            (inbox.anthropicConfigured ? "Claude Configured (" + inbox.anthropicKeySource + ")" : "Claude Key Missing") +
+            " · Auto-Send: " +
+            (inbox.autoSendEnabled ? "Enabled" : "Disabled");
+
+          // Card 1: Knowledge Brain
+          setPill(
+            document.getElementById("kb-card-pill"),
+            kb.healthy ? (kb.articleCount > 0 ? "Populated" : "Empty KB") : kb.serviceStatus,
+            kb.healthy ? (kb.articleCount > 0 ? "ok" : "warn") : "err"
+          );
+          document.getElementById("kb-service").textContent = kb.serviceStatus + " (" + kb.baseUrl + ")";
+          document.getElementById("kb-db").textContent = kb.databaseStatus;
+          document.getElementById("kb-inventory").textContent = kb.inventoryStatus;
+          document.getElementById("kb-counts").textContent = kb.articleCount + " articles / " + kb.chunkCount + " chunks";
+
+          // Card 2: Inbox Agent
+          setPill(
+            document.getElementById("inbox-card-pill"),
+            inbox.anthropicConfigured ? "Ready (Mock Inbox)" : "API Key Missing",
+            inbox.anthropicConfigured ? "ok" : "warn"
+          );
+          document.getElementById("inbox-mode").textContent = inbox.inboxMode;
+          document.getElementById("inbox-kb-conn").textContent = inbox.kbConnectivity;
+          document.getElementById("inbox-claude").textContent = inbox.anthropicConfigured
+            ? inbox.aiMode + " (" + inbox.claudeModel + ")"
+            : inbox.aiMode;
+          document.getElementById("inbox-counts").textContent =
+            inbox.totalEmails + " emails · " + (inbox.globalKillSwitch ? "Kill Switch Active" : "Kill Switch Off");
+
+          // Card 3: Meeting-to-Scope
+          setPill(
+            document.getElementById("m2s-card-pill"),
+            m2s.available ? "CLI Ready" : "Unavailable",
+            m2s.available ? "ok" : "err"
+          );
+          document.getElementById("m2s-status").textContent = m2s.serviceStatus + (m2s.anthropicConfigured ? " · Key OK" : " · Key Missing");
+          document.getElementById("m2s-pdfs").textContent = (m2s.availablePdfs || []).length + " meeting PDFs";
+          document.getElementById("m2s-docs").textContent =
+            (m2s.exportedOutputsCount || 0) + " exported MD · " + (m2s.dbInitialized ? "DB Ready" : "Fresh DB");
+          document.getElementById("m2s-workflow").textContent = m2s.approvalGateStatus;
+        } catch (err) {
+          document.getElementById("overall-summary").textContent = "Failed to load portal status: " + err.message;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Refresh Status";
+        }
+      }
+
+      document.getElementById("refresh-status-btn").addEventListener("click", loadPortalStatus);
+      loadPortalStatus();
+    </script>
+  </body>
+</html>

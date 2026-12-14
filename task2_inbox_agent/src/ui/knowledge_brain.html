@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Knowledge Brain — AI Tech Consultant</title>
+    <link rel="stylesheet" href="/ui/portal.css" />
+  </head>
+  <body>
+    <header class="portal-header">
+      <div class="brand-lockup">
+        <div class="brand-badge" aria-hidden="true">KB</div>
+        <div>
+          <h1 class="portal-title">Knowledge Brain Q&amp;A</h1>
+          <p class="portal-subtitle">
+            Grounded answers &amp; citations from Task 1 HTTP API (<code>POST /ask</code>)
+          </p>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span id="kb-status-badge" class="pill pill-neutral">Checking Task 1...</span>
+        <a href="/" class="btn btn-secondary btn-sm">&larr; Back to Command Center</a>
+      </div>
+    </header>
+
+    <main class="portal-container">
+      <div id="kb-empty-alert" class="alert-box alert-warn" style="display: none;">
+        Task 1 database is currently empty (0 indexed articles / 0 chunks). Sync with
+        <code>.venv\Scripts\python.exe -m knowledge_brain.sync --max-articles 25</code> once OpenAI and Anthropic billing credits are active.
+      </div>
+      <div id="kb-offline-alert" class="alert-box alert-err" style="display: none;"></div>
+
+      <section class="panel">
+        <div class="row-between">
+          <div>
+            <strong>Ask a Brilliant Directories Question</strong>
+            <div style="color: var(--muted); font-size: 0.84rem;">
+              Every answer must come strictly from indexed articles and Task 1 citations — otherwise Task 1 abstains cleanly.
+            </div>
+          </div>
+          <div id="kb-inventory-badge" class="pill pill-neutral">0 articles / 0 chunks</div>
+        </div>
+
+        <form id="ask-form" class="form-row" style="margin-top: 14px;">
+          <input
+            id="question-input"
+            class="input-grow"
+            type="text"
+            placeholder="e.g., How do I import member categories via CSV file?"
+            required
+          />
+          <button id="ask-btn" type="submit" class="btn btn-primary">Ask Knowledge Brain</button>
+        </form>
+
+        <div class="form-row" style="margin-top: 10px;">
+          <button type="button" class="btn btn-secondary btn-sm sample-q">
+            How do I import member categories from a CSV file?
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm sample-q">
+            Can I send a mass email campaign in Brilliant Directories?
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm sample-q">
+            Does Brilliant Directories offer native biometric DNA login?
+          </button>
+        </div>
+      </section>
+
+      <section id="answer-section" class="panel" style="display: none;">
+        <div class="row-between" style="margin-bottom: 12px;">
+          <h2 style="margin: 0; font-size: 1.15rem;">Task 1 Response</h2>
+          <div id="answer-pills" class="status-pills"></div>
+        </div>
+        <div id="answer-error" class="alert-box alert-err" style="display: none;"></div>
+        <div id="answer-body" style="white-space: pre-wrap; margin-bottom: 16px;"></div>
+        <div id="telemetry-line" style="color: var(--muted); font-size: 0.82rem; margin-bottom: 14px;"></div>
+        <h3 style="margin: 0 0 8px; font-size: 0.98rem;">Citations</h3>
+        <div id="citations-list"></div>
+      </section>
+    </main>
+
+    <script>
+      function esc(v) {
+        return String(v ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      async function loadKbHealth() {
+        try {
+          const res = await fetch("/api/portal/status");
+          const data = await res.json();
+          const kb = data.knowledgeBrain;
+          const badge = document.getElementById("kb-status-badge");
+          const invBadge = document.getElementById("kb-inventory-badge");
+          invBadge.textContent = kb.articleCount + " articles / " + kb.chunkCount + " chunks";
+
+          if (!kb.reachable) {
+            badge.textContent = "Task 1: Not running";
+            badge.className = "pill pill-err";
+            const off = document.getElementById("kb-offline-alert");
+            off.textContent = "Task 1 service is not reachable at " + kb.baseUrl + ". Start it with: .venv\\Scripts\\python.exe -m uvicorn knowledge_brain.main:create_app --factory --port 8000";
+            off.style.display = "block";
+            document.getElementById("kb-empty-alert").style.display = "none";
+          } else {
+            document.getElementById("kb-offline-alert").style.display = "none";
+            if (kb.articleCount > 0) {
+              badge.textContent = "Task 1: Connected (Populated)";
+              badge.className = "pill pill-ok";
+              document.getElementById("kb-empty-alert").style.display = "none";
+            } else {
+              badge.textContent = "Task 1: Connected (Empty KB)";
+              badge.className = "pill pill-warn";
+              document.getElementById("kb-empty-alert").style.display = "block";
+            }
+          }
+        } catch (err) {
+          document.getElementById("kb-status-badge").textContent = "Status error";
+        }
+      }
+
+      async function askQuestion(question) {
+        const btn = document.getElementById("ask-btn");
+        const sec = document.getElementById("answer-section");
+        const errBox = document.getElementById("answer-error");
+        const bodyEl = document.getElementById("answer-body");
+        const citEl = document.getElementById("citations-list");
+        const pillsEl = document.getElementById("answer-pills");
+        const telEl = document.getElementById("telemetry-line");
+
+        btn.disabled = true;
+        btn.textContent = "Querying Task 1...";
+        sec.style.display = "block";
+        errBox.style.display = "none";
+        bodyEl.textContent = "";
+        citEl.innerHTML = "";
+        pillsEl.innerHTML = "";
+        telEl.textContent = "";
+
+        try {
+          const res = await fetch("/api/portal/knowledge-brain/ask", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question, top_k: 5, include_images: true }),
+          });
+          const payload = await res.json();
+
+          if (!res.ok) {
+            errBox.style.display = "block";
+            const detail = payload?.data?.detail || payload?.error || "Task 1 returned HTTP " + res.status;
+            errBox.textContent = "HTTP " + res.status + ": " + detail;
+            pillsEl.innerHTML = '<span class="pill pill-err">Error (HTTP ' + res.status + ")</span>";
+            return;
+          }
+
+          const ans = payload.data;
+          pillsEl.innerHTML =
+            '<span class="pill ' + (ans.abstained ? "pill-warn" : "pill-ok") + '">' +
+            (ans.abstained ? "Abstained" : "Grounded Answer") +
+            "</span>" +
+            '<span class="pill pill-neutral">Confidence: ' + esc(ans.answer_confidence) + "</span>" +
+            '<span class="pill pill-neutral">Model: ' + esc(ans.model_name) + "</span>";
+
+          bodyEl.textContent = ans.answer + (ans.abstention_reason ? "\n\nAbstention Reason: " + ans.abstention_reason : "");
+          if (ans.retrieval_relevance) {
+            telEl.textContent =
+              "Retrieved Chunks: " + ans.retrieval_relevance.retrieved_chunks +
+              " | Best Distance: " + (ans.retrieval_relevance.best_distance ?? "N/A") +
+              " | Embedding: " + ans.retrieval_relevance.embedding_model;
+          }
+
+          const cits = ans.citations || [];
+          citEl.innerHTML = cits.length
+            ? cits
+                .map(
+                  (c) =>
+                    '<div class="metrics-list" style="margin-bottom:8px;">' +
+                    "<div><strong>" + esc(c.title || "Support Article") + "</strong>" +
+                    (c.section_heading ? " — " + esc(c.section_heading) : "") +
+                    "</div>" +
+                    '<div><a href="' + esc(c.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.source_url) + "</a></div>" +
+                    '<div style="color:var(--muted);font-size:0.78rem;">Kind: ' + esc(c.chunk_kind) + " | Distance: " + Number(c.distance).toFixed(3) + "</div>" +
+                    "</div>"
+                )
+                .join("")
+            : '<div style="color:var(--muted);font-size:0.86rem;">No citations returned for this query.</div>';
+        } catch (err) {
+          errBox.style.display = "block";
+          errBox.textContent = err.message;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Ask Knowledge Brain";
+        }
+      }
+
+      document.getElementById("ask-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = document.getElementById("question-input").value.trim();
+        if (q) askQuestion(q);
+      });
+
+      for (const btn of document.querySelectorAll(".sample-q")) {
+        btn.addEventListener("click", () => {
+          document.getElementById("question-input").value = btn.textContent.trim();
+          askQuestion(btn.textContent.trim());
+        });
+      }
+
+      loadKbHealth();
+    </script>
+  </body>
+</html>

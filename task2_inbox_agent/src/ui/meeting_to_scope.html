@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meeting-to-Scope — AI Tech Consultant</title>
+    <link rel="stylesheet" href="/ui/portal.css" />
+  </head>
+  <body>
+    <header class="portal-header">
+      <div class="brand-lockup">
+        <div class="brand-badge" aria-hidden="true">M2S</div>
+        <div>
+          <h1 class="portal-title">Meeting-to-Scope Guided Workflow</h1>
+          <p class="portal-subtitle">
+            Python CLI runner (<code>python -m meeting_to_scope</code>) &bull; Strict Human Approval Release Gate
+          </p>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span id="m2s-cli-pill" class="pill pill-neutral">Checking Task 3...</span>
+        <a href="/" class="btn btn-secondary btn-sm">&larr; Back to Command Center</a>
+      </div>
+    </header>
+
+    <main class="portal-container">
+      <div class="alert-box alert-ok">
+        <strong>Architecture honesty notice:</strong> Task 3 is a Python CLI workflow. This portal invokes allowlisted
+        <code>python -m meeting_to_scope</code> subcommands directly without duplicating Python logic or bypassing the
+        <code>DRAFT &rarr; Human Approval &rarr; CLIENT_READY</code> gate.
+      </div>
+
+      <section class="panel">
+        <div class="row-between">
+          <div>
+            <h2 style="margin: 0; font-size: 1.1rem;">Step-by-Step Pipeline Actions</h2>
+            <div style="color: var(--muted); font-size: 0.85rem;">
+              Ingest client PDFs, generate Scope of Work / Task List / Proposal drafts, inspect deliverables, approve, and export.
+            </div>
+          </div>
+          <button id="refresh-docs-btn" class="btn btn-secondary btn-sm">Refresh Documents</button>
+        </div>
+
+        <div class="form-row" style="margin-top: 14px;">
+          <select id="pdf-select" style="min-width: 320px;"></select>
+          <button id="ingest-btn" class="btn btn-secondary">1. Ingest Selected PDF (Offline)</button>
+          <button id="generate-btn" class="btn btn-primary">2. Generate DRAFT Deliverables (SOW, Tasks, Proposal)</button>
+          <button id="eval-btn" class="btn btn-secondary">Run Task 3 Offline Eval Suite</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="row-between" style="margin-bottom: 10px;">
+          <h2 style="margin: 0; font-size: 1.1rem;">Managed Deliverables &amp; Approval Gate</h2>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <label for="reviewer-input" style="font-size: 0.84rem; color: var(--muted);">Reviewer:</label>
+            <input id="reviewer-input" type="text" value="Senior Consultant" style="padding: 6px 10px;" />
+          </div>
+        </div>
+        <div id="docs-table-wrap" style="color: var(--muted); font-size: 0.88rem;">
+          Loading deliverables...
+        </div>
+      </section>
+
+      <section class="panel" id="preview-panel" style="display: none;">
+        <div class="row-between" style="margin-bottom: 8px;">
+          <h2 id="preview-title" style="margin: 0; font-size: 1.05rem;">Document Preview</h2>
+          <span id="preview-status" class="pill pill-neutral">—</span>
+        </div>
+        <pre id="preview-markdown" class="code-box"></pre>
+      </section>
+
+      <section class="panel">
+        <div class="row-between" style="margin-bottom: 8px;">
+          <h2 style="margin: 0; font-size: 1rem;">Last CLI Command &amp; Output</h2>
+          <span id="cli-exit-badge" class="pill pill-neutral">Idle</span>
+        </div>
+        <pre id="cli-output" class="code-box">Click any workflow button above to execute `python -m meeting_to_scope`.</pre>
+      </section>
+    </main>
+
+    <script>
+      function esc(v) {
+        return String(v ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      async function runAction(body, busyBtn, busyText) {
+        const orig = busyBtn ? busyBtn.textContent : "";
+        if (busyBtn) {
+          busyBtn.disabled = true;
+          busyBtn.textContent = busyText;
+        }
+        try {
+          const res = await fetch("/api/portal/meeting-to-scope/run", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          const rawText = await res.text();
+          let payload = null;
+          try {
+            payload = JSON.parse(rawText);
+          } catch {
+            payload = null;
+          }
+          const exitEl = document.getElementById("cli-exit-badge");
+          const outEl = document.getElementById("cli-output");
+
+          if (!payload) {
+            exitEl.textContent = "HTTP " + res.status;
+            exitEl.className = "pill pill-err";
+            outEl.textContent =
+              "HTTP " + res.status + " (Non-JSON response — check proxy or ensure Task 2 server is listening cleanly):\n\n" +
+              rawText.slice(0, 1200);
+            return { ok: false, httpStatus: res.status };
+          }
+
+          if (payload.ok) {
+            exitEl.textContent = "Exit 0 (OK)";
+            exitEl.className = "pill pill-ok";
+          } else {
+            const cat = payload.errorCategory ? " · " + payload.errorCategory : "";
+            exitEl.textContent = "HTTP " + res.status + cat + " (Exit " + payload.exitCode + ")";
+            exitEl.className = "pill pill-err";
+          }
+
+          const bannerLine = payload.userMessage ? payload.userMessage + "\n\n" : "";
+          outEl.textContent =
+            "$ " + (payload.commandPreview || "python -m meeting_to_scope") + "\n\n" +
+            bannerLine +
+            (payload.rawStdout || payload.rawStderr || JSON.stringify(payload, null, 2));
+          return payload;
+        } catch (err) {
+          document.getElementById("cli-exit-badge").textContent = "Network Error";
+          document.getElementById("cli-exit-badge").className = "pill pill-err";
+          document.getElementById("cli-output").textContent =
+            "Failed to reach /api/portal/meeting-to-scope/run: " + err.message;
+          return { ok: false, httpStatus: 0 };
+        } finally {
+          if (busyBtn) {
+            busyBtn.disabled = false;
+            busyBtn.textContent = orig;
+          }
+        }
+      }
+
+      async function refreshAll() {
+        const statusRes = await fetch("/api/portal/status");
+        const statusData = await statusRes.json();
+        const m2s = statusData.meetingToScope;
+        const pill = document.getElementById("m2s-cli-pill");
+        const select = document.getElementById("pdf-select");
+        if (select.options.length === 0) {
+          for (const pdf of m2s.availablePdfs || []) {
+            const opt = document.createElement("option");
+            opt.value = pdf;
+            opt.textContent = pdf;
+            select.appendChild(opt);
+          }
+        }
+        const listRes = await runAction({ action: "list_docs" });
+        const docs = listRes?.data?.documents || [];
+        pill.textContent = m2s.available
+          ? "CLI Ready · " + docs.length + " docs"
+          : "CLI Unavailable";
+        pill.className = "pill " + (m2s.available ? "pill-ok" : "pill-err");
+        const wrap = document.getElementById("docs-table-wrap");
+        if (!docs.length) {
+          wrap.innerHTML =
+            '<div style="color:var(--muted);">No documents generated yet. Click <strong>2. Generate DRAFT Deliverables</strong> to build SOW, Task List, and Proposal drafts.</div>';
+          return;
+        }
+
+        wrap.innerHTML =
+          "<table><thead><tr><th>Document ID</th><th>Type</th><th>Version</th><th>Status</th><th>Approval ID</th><th>Actions</th></tr></thead><tbody>" +
+          docs
+            .map(
+              (d) =>
+                "<tr>" +
+                "<td><code>" + esc(d.doc_id) + "</code></td>" +
+                "<td>" + esc(d.artifact_type) + "</td>" +
+                "<td>" + esc(d.version) + "</td>" +
+                '<td><span class="pill ' +
+                (d.status === "CLIENT_READY"
+                  ? "pill-ok"
+                  : d.status === "APPROVED"
+                    ? "pill-ok"
+                    : "pill-warn") +
+                '">' +
+                esc(d.status) +
+                "</span></td>" +
+                '<td style="font-size:0.78rem;color:var(--muted);">' +
+                esc(d.active_approval_id || "None") +
+                "</td>" +
+                '<td style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                '<button class="btn btn-secondary btn-sm review-btn" data-id="' + esc(d.doc_id) + '">Inspect</button>' +
+                '<button class="btn btn-success btn-sm approve-btn" data-id="' + esc(d.doc_id) + '" ' +
+                (d.status === "CLIENT_READY" || d.status === "APPROVED" ? "disabled" : "") +
+                ">Approve</button>" +
+                '<button class="btn btn-primary btn-sm export-btn" data-id="' + esc(d.doc_id) + '">Export</button>' +
+                "</td></tr>"
+            )
+            .join("") +
+          "</tbody></table>";
+
+        for (const btn of document.querySelectorAll(".review-btn")) {
+          btn.addEventListener("click", async () => {
+            const docId = btn.getAttribute("data-id");
+            const r = await runAction({ action: "review_doc", docId, showMarkdown: true }, btn, "Loading...");
+            if (r?.data?.markdown) {
+              document.getElementById("preview-panel").style.display = "block";
+              document.getElementById("preview-title").textContent =
+                r.data.artifact_type + " (" + r.data.doc_id + " " + r.data.version + ")";
+              document.getElementById("preview-status").textContent = r.data.status;
+              document.getElementById("preview-markdown").textContent = r.data.markdown;
+            }
+          });
+        }
+
+        for (const btn of document.querySelectorAll(".approve-btn")) {
+          btn.addEventListener("click", async () => {
+            const docId = btn.getAttribute("data-id");
+            const reviewer = document.getElementById("reviewer-input").value.trim() || "Senior Consultant";
+            await runAction(
+              {
+                action: "approve_doc",
+                docId,
+                reviewer,
+                decision: "APPROVED",
+                notes: "Approved from Meeting-to-Scope portal",
+              },
+              btn,
+              "Approving..."
+            );
+            await refreshAll();
+          });
+        }
+
+        for (const btn of document.querySelectorAll(".export-btn")) {
+          btn.addEventListener("click", async () => {
+            const docId = btn.getAttribute("data-id");
+            const actor = document.getElementById("reviewer-input").value.trim() || "Senior Consultant";
+            await runAction({ action: "export_doc", docId, actor }, btn, "Exporting...");
+            await refreshAll();
+          });
+        }
+      }
+
+      document.getElementById("ingest-btn").addEventListener("click", async (e) => {
+        const meetingFile = document.getElementById("pdf-select").value;
+        if (meetingFile) {
+          await runAction({ action: "ingest_pdf", meetingFile }, e.currentTarget, "Ingesting PDF...");
+        }
+      });
+
+      document.getElementById("generate-btn").addEventListener("click", async (e) => {
+        await runAction({ action: "generate_docs", includeExtraOpen: true }, e.currentTarget, "Generating...");
+        await refreshAll();
+      });
+
+      document.getElementById("eval-btn").addEventListener("click", async (e) => {
+        await runAction({ action: "run_eval" }, e.currentTarget, "Running Eval...");
+      });
+
+      document.getElementById("refresh-docs-btn").addEventListener("click", refreshAll);
+
+      refreshAll();
+    </script>
+  </body>
+</html>
